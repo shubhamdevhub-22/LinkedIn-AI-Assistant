@@ -1,0 +1,295 @@
+/* LinkedIn AI Assistant - Enhanced Styles */
+
+:root {
+  --ai-primary: #0073b1;
+  --ai-primary-hover: #005885;
+  --ai-secondary: #1a1a1a;
+  --ai-accent: #00d4ff;
+  --ai-success: #00c851;
+  --ai-warning: #ff6b35;
+  --ai-error: #ff3547;
+  --ai-text-primary: #ffffff;
+  --ai-text-secondary: #e0e0e0;
+  --ai-text-muted: #a0a0a0;
+  --ai-border: rgba(255, 255, 255, 0.1);
+  --ai-shadow: rgba(0, 0, 0, 0.3);
+  --ai-blur: 20px;
+}
+
+/* Custom scrollbar for modals */
+.ai-result-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ai-result-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.ai-result-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.ai-result-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Enhanced button animations */
+@keyframes buttonPulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 115, 177, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 115, 177, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 115, 177, 0); }
+}
+
+.ai-action-btn:focus {
+  animation: buttonPulse 1.5s infinite;
+}
+
+/* Improved typography */
+.ai-result-body {
+  font-feature-settings: 'liga', 'kern';
+  text-rendering: optimizeLegibility;
+}
+
+.ai-result-body h2 {
+  background: linear-gradient(135deg, var(--ai-primary), var(--ai-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced loading animation */
+@keyframes sophisticatedSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.ai-spinner {
+  animation: sophisticatedSpin 1.2s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+  border-image: linear-gradient(45deg, var(--ai-primary), var(--ai-accent)) 1;
+}
+
+/* Glassmorphism effects */
+.ai-popup-menu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: subtract;
+  pointer-events: none;
+}
+
+/* Advanced hover effects */
+.ai-action-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ai-action-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.ai-action-btn:hover::after {
+  transform: translateX(0);
+}
+
+/* Microinteractions */
+@keyframes gentleBounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-3px); }
+  60% { transform: translateY(-1px); }
+}
+
+.ai-popup-menu {
+  animation: gentleBounce 0.6s ease-out;
+}
+
+/* Enhanced focus states for accessibility */
+.ai-action-btn:focus-visible,
+.ai-close-btn:focus-visible,
+.ai-copy-btn:focus-visible {
+  outline: 2px solid var(--ai-accent);
+  outline-offset: 2px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .ai-popup-menu {
+    min-width: 280px;
+    padding: 16px;
+  }
+  
+  .ai-menu-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .ai-result-content {
+    margin: 10px;
+    padding: 20px;
+    max-height: 90vh;
+  }
+  
+  .ai-result-title {
+    font-size: 18px;
+  }
+}
+
+/* Dark mode enhancements */
+@media (prefers-color-scheme: dark) {
+  .ai-popup-menu {
+    background: linear-gradient(135deg, rgba(5, 5, 5, 0.98) 0%, rgba(15, 15, 15, 0.98) 100%);
+  }
+  
+  .ai-result-content {
+    background: linear-gradient(145deg, #0a0a0a 0%, #1a1a1a 100%);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .ai-popup-menu,
+  .ai-result-content {
+    border: 2px solid #ffffff;
+    background: #000000;
+  }
+  
+  .ai-action-btn {
+    border: 1px solid #ffffff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .ai-popup-menu,
+  .ai-result-content {
+    animation: none;
+  }
+  
+  .ai-action-btn,
+  .ai-close-btn {
+    transition: none;
+  }
+  
+  .ai-spinner {
+    animation: none;
+    border-top-color: var(--ai-primary);
+  }
+}
+
+/* Print styles */
+@media print {
+  .ai-popup-menu,
+  .ai-result-modal,
+  .ai-profile-analyzer {
+    display: none !important;
+  }
+}
+
+/* Context-specific styles */
+.ai-linkedin-post-context .ai-action-btn[data-action="postEnhancer"] {
+  background: linear-gradient(135deg, #1DB954, #1ed760);
+}
+
+.ai-linkedin-profile-context .ai-action-btn[data-action="profileAnalyzer"] {
+  background: linear-gradient(135deg, #FF6B35, #F7931E);
+}
+
+.ai-linkedin-job-context .ai-action-btn[data-action="jobInsights"] {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+/* Success states */
+.ai-success-state {
+  background: linear-gradient(135deg, var(--ai-success), #00a642);
+  color: white;
+}
+
+.ai-success-state::before {
+  content: '✓';
+  margin-right: 8px;
+}
+
+/* Loading states */
+.ai-loading-state {
+  opacity: 0.7;
+  pointer-events: none;
+  position: relative;
+}
+
+.ai-loading-state::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid transparent;
+  border-top-color: var(--ai-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Tooltip styles */
+.ai-tooltip {
+  position: relative;
+}
+
+.ai-tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000001;
+}
+
+.ai-tooltip:hover::before {
+  opacity: 1;
+}
+
+/* Status indicators */
+.ai-status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.ai-status-online { background: var(--ai-success); }
+.ai-status-processing { background: var(--ai-warning); animation: pulse 2s infinite; }
+.ai-status-error { background: var(--ai-error); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

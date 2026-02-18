@@ -1,0 +1,49 @@
+<!-- Polishr – Primary Icon (Gem + AI Wand) with Unique Gradient -->
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polishr">
+  <defs>
+    <!-- New background gradient: deep royal purple -> neon coral -->
+    <linearGradient id="bg" x1="18" y1="18" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4B0082"/> <!-- Deep royal purple -->
+      <stop offset="1" stop-color="#FF6F61"/> <!-- Neon coral -->
+    </linearGradient>
+    <!-- Gem gradient -->
+    <linearGradient id="gem" x1="64" y1="36" x2="64" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFF0F5"/>
+    </linearGradient>
+    <!-- Wand trail gradient -->
+    <linearGradient id="trail" x1="32" y1="36" x2="96" y2="84" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".0"/>
+      <stop offset=".4" stop-color="#FFFFFF" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".9"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="url(#bg)"/>
+
+  <!-- Gem -->
+  <g filter="url(#softShadow)">
+    <path d="M64 38 L44 54 L52 84 L76 84 L84 54 Z" fill="url(#gem)"/>
+    <path d="M64 38 L52 84 M64 38 L76 84 M44 54 L84 54 M52 84 L76 84" stroke="#FFDDE4" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M64 46 L52 54 L56 76 L72 76 L76 54 Z" fill="#FFFFFF" opacity=".9"/>
+  </g>
+
+  <!-- Wand trail -->
+  <path d="M30 78 C38 60, 58 48, 86 46" stroke="url(#trail)" stroke-width="10" stroke-linecap="round" fill="none"/>
+
+  <!-- Wand -->
+  <g transform="rotate(-20 92 46)">
+    <rect x="84" y="42" width="24" height="6.5" rx="3.25" fill="#FFFFFF" opacity=".95"/>
+    <rect x="103" y="41.2" width="6.8" height="8" rx="3.4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Spark -->
+  <g transform="translate(96 40)">
+    <circle r="2.2" fill="#FFFFFF"/>
+    <path d="M0 -7 L0 7 M-7 0 L7 0" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>
